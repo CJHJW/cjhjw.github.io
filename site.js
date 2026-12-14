@@ -68,6 +68,21 @@ if (!supportsNativeTransition) {
   });
 }
 
+const chapters = document.querySelectorAll('.chapter');
+const supportsScrollTimeline = CSS.supports('animation-timeline: view()') &&
+  CSS.supports('view-timeline-name: --chapter');
+
+if (chapters.length && !supportsScrollTimeline && 'IntersectionObserver' in window) {
+  const chapterObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      if (!reducedMotion.matches) entry.target.classList.add('entering');
+      chapterObserver.unobserve(entry.target);
+    }
+  }, { rootMargin: '0px 0px -12% 0px' });
+  chapters.forEach(chapter => chapterObserver.observe(chapter));
+}
+
 systemTheme.addEventListener('change', syncTheme);
 applyLanguage();
 syncTheme();

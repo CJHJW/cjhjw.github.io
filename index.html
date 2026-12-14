@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>个人主页</title>
   <script src="./preferences.js?v=3"></script>
-  <link rel="stylesheet" href="./site.css?v=3">
-  <script src="./site.js?v=3" defer></script>
+  <link rel="stylesheet" href="./site.css?v=4">
+  <script src="./site.js?v=4" defer></script>
 </head>
 <body data-title-zh="个人主页" data-title-en="Personal Homepage">
   <a class="skip" href="#main"><span data-copy="zh" lang="zh-CN">跳到正文</span><span data-copy="en" lang="en">Skip to content</span></a>
@@ -31,26 +31,67 @@
         <p class="eyebrow"><span data-copy="zh" lang="zh-CN">个人主页</span><span data-copy="en" lang="en">Personal Homepage</span></p>
         <h1><span data-copy="zh" lang="zh-CN">你的姓名</span><span data-copy="en" lang="en">Your Name</span></h1>
         <p class="intro"><span data-copy="zh" lang="zh-CN">这里记录我的学习经历、研究兴趣、知识笔记和项目。</span><span data-copy="en" lang="en">A place for my education, research interests, notes, and projects.</span></p>
+        <a class="explore" href="#education"><span data-copy="zh" lang="zh-CN">浏览四个板块</span><span data-copy="en" lang="en">Explore the four sections</span> <span aria-hidden="true">↓</span></a>
       </div>
       <div class="art" aria-hidden="true"><i></i><i></i><b></b></div>
     </div>
-    <div class="directory" aria-label="板块 / Sections">
-      <a class="card" href="./education.html" data-page>
-        <h2><span data-copy="zh" lang="zh-CN">教育经历</span><span data-copy="en" lang="en">Educational Experience</span></h2><span class="arrow" aria-hidden="true">↗</span>
-        <p><span data-copy="zh" lang="zh-CN">记录学习经历、学位与感兴趣的课程。</span><span data-copy="en" lang="en">Education, degrees, and coursework.</span></p>
-      </a>
-      <a class="card" href="./research.html" data-page>
-        <h2><span data-copy="zh" lang="zh-CN">研究兴趣</span><span data-copy="en" lang="en">Research Interests</span></h2><span class="arrow" aria-hidden="true">↗</span>
-        <p><span data-copy="zh" lang="zh-CN">整理想深入探索的问题、方法和阅读。</span><span data-copy="en" lang="en">Questions, methods, and reading I want to explore.</span></p>
-      </a>
-      <a class="card" href="./knowledge.html" data-page>
-        <h2><span data-copy="zh" lang="zh-CN">知识仓库</span><span data-copy="en" lang="en">Knowledge Base</span></h2><span class="arrow" aria-hidden="true">↗</span>
-        <p><span data-copy="zh" lang="zh-CN">存放学习笔记、读书记录和可复用的参考资料。</span><span data-copy="en" lang="en">Study notes, reading logs, and reference material.</span></p>
-      </a>
-      <a class="card" href="./projects.html" data-page>
-        <h2><span data-copy="zh" lang="zh-CN">项目展示</span><span data-copy="en" lang="en">Projects</span></h2><span class="arrow" aria-hidden="true">↗</span>
-        <p><span data-copy="zh" lang="zh-CN">展示做过的项目，记录我的工作、过程和成果。</span><span data-copy="en" lang="en">Selected projects, my contributions, and what came out of them.</span></p>
-      </a>
+    <div class="home-sections">
+      <section class="chapter" id="education" aria-labelledby="education-title">
+        <div class="chapter-rule" aria-hidden="true"></div>
+        <div class="chapter-inner">
+          <div class="chapter-heading">
+            <h2 id="education-title"><span data-copy="zh" lang="zh-CN">教育经历</span><span data-copy="en" lang="en">Educational Experience</span></h2>
+            <p><span data-copy="zh" lang="zh-CN">记录学习经历、学位与感兴趣的课程。</span><span data-copy="en" lang="en">Education, degrees, and coursework.</span></p>
+            <a class="chapter-link" href="./education.html" data-page><span data-copy="zh" lang="zh-CN">查看完整内容</span><span data-copy="en" lang="en">View full section</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="chapter-entries">
+            <div class="chapter-entry"><h3><span data-copy="zh" lang="zh-CN">院校与学位</span><span data-copy="en" lang="en">Institution and degree</span></h3><p><span data-copy="zh" lang="zh-CN">学校、专业、学位和就读时间待补充。</span><span data-copy="en" lang="en">Institution, field of study, degree, and dates to be added.</span></p></div>
+            <div class="chapter-entry"><h3><span data-copy="zh" lang="zh-CN">课程与学习经历</span><span data-copy="en" lang="en">Coursework and learning</span></h3><p><span data-copy="zh" lang="zh-CN">代表性课程、交流经历或学习成果待补充。</span><span data-copy="en" lang="en">Selected coursework, exchanges, or academic work to be added.</span></p></div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" id="research" aria-labelledby="research-title">
+        <div class="chapter-rule" aria-hidden="true"></div>
+        <div class="chapter-inner">
+          <div class="chapter-heading">
+            <h2 id="research-title"><span data-copy="zh" lang="zh-CN">研究兴趣</span><span data-copy="en" lang="en">Research Interests</span></h2>
+            <p><span data-copy="zh" lang="zh-CN">整理想深入探索的问题、方法和阅读。</span><span data-copy="en" lang="en">Questions, methods, and reading I want to explore.</span></p>
+            <a class="chapter-link" href="./research.html" data-page><span data-copy="zh" lang="zh-CN">查看完整内容</span><span data-copy="en" lang="en">View full section</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="chapter-entries">
+            <div class="chapter-entry"><h3><span data-copy="zh" lang="zh-CN">感兴趣的方向</span><span data-copy="en" lang="en">Areas of interest</span></h3><p><span data-copy="zh" lang="zh-CN">研究主题和关注的问题待补充。</span><span data-copy="en" lang="en">Research topics and questions to be added.</span></p></div>
+            <div class="chapter-entry"><h3><span data-copy="zh" lang="zh-CN">正在探索的问题</span><span data-copy="en" lang="en">Current questions</span></h3><p><span data-copy="zh" lang="zh-CN">近期阅读、实验或探索记录待补充。</span><span data-copy="en" lang="en">Recent reading, experiments, or notes to be added.</span></p></div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" id="knowledge" aria-labelledby="knowledge-title">
+        <div class="chapter-rule" aria-hidden="true"></div>
+        <div class="chapter-inner">
+          <div class="chapter-heading">
+            <h2 id="knowledge-title"><span data-copy="zh" lang="zh-CN">知识仓库</span><span data-copy="en" lang="en">Knowledge Base</span></h2>
+            <p><span data-copy="zh" lang="zh-CN">存放学习笔记、读书记录和可复用的参考资料。</span><span data-copy="en" lang="en">Study notes, reading logs, and reference material.</span></p>
+            <a class="chapter-link" href="./knowledge.html" data-page><span data-copy="zh" lang="zh-CN">查看完整内容</span><span data-copy="en" lang="en">View full section</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="chapter-entries">
+            <div class="chapter-entry"><h3><span data-copy="zh" lang="zh-CN">学习笔记</span><span data-copy="en" lang="en">Study notes</span></h3><p><span data-copy="zh" lang="zh-CN">笔记条目和链接待补充。</span><span data-copy="en" lang="en">Notes and links to be added.</span></p></div>
+            <div class="chapter-entry"><h3><span data-copy="zh" lang="zh-CN">阅读与资源</span><span data-copy="en" lang="en">Reading and resources</span></h3><p><span data-copy="zh" lang="zh-CN">书目、文章和资料链接待补充。</span><span data-copy="en" lang="en">Books, articles, and resource links to be added.</span></p></div>
+          </div>
+        </div>
+      </section>
+      <section class="chapter" id="projects" aria-labelledby="projects-title">
+        <div class="chapter-rule" aria-hidden="true"></div>
+        <div class="chapter-inner">
+          <div class="chapter-heading">
+            <h2 id="projects-title"><span data-copy="zh" lang="zh-CN">项目展示</span><span data-copy="en" lang="en">Projects</span></h2>
+            <p><span data-copy="zh" lang="zh-CN">展示做过的项目，记录我的工作、过程和成果。</span><span data-copy="en" lang="en">Selected projects, my contributions, and what came out of them.</span></p>
+            <a class="chapter-link" href="./projects.html" data-page><span data-copy="zh" lang="zh-CN">查看完整内容</span><span data-copy="en" lang="en">View full section</span> <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="chapter-entries">
+            <div class="chapter-entry"><h3><span data-copy="zh" lang="zh-CN">代表项目</span><span data-copy="en" lang="en">Featured project</span></h3><p><span data-copy="zh" lang="zh-CN">项目名称、简介、个人贡献与演示链接待补充。</span><span data-copy="en" lang="en">Project name, summary, contribution, and demo link to be added.</span></p></div>
+            <div class="chapter-entry"><h3><span data-copy="zh" lang="zh-CN">其他作品</span><span data-copy="en" lang="en">More work</span></h3><p><span data-copy="zh" lang="zh-CN">其他作品、代码和相关资料待补充。</span><span data-copy="en" lang="en">More work, source code, and related material to be added.</span></p></div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
   <footer class="frame footer">

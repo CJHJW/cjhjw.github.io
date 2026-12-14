@@ -64,12 +64,21 @@ h1 { font-size: clamp(3rem, 7.5vw, 6.4rem); letter-spacing: -.035em; overflow-wr
 .art i { position: absolute; inset: 11% 12%; border-radius: 50%; rotate: -24deg; background: repeating-radial-gradient(ellipse, transparent 0 11px, #b3c9a6b0 12px, transparent 13px 17px); }
 .art i:nth-child(2) { inset: 18% 0 1% 28%; rotate: 29deg; background: repeating-radial-gradient(ellipse, transparent 0 11px, #e2a27da0 12px, transparent 13px 17px); }
 .art b { position: absolute; top: 39%; left: 36%; width: 8px; height: 8px; border-radius: 50%; background: #f5bb98; box-shadow: 0 0 0 5px #efb48c40; }
-.directory { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; padding-bottom: 3.5rem; }
-.card { display: grid; grid-template-columns: 1fr auto; gap: .6rem 1rem; padding: 1.3rem; border: 1px solid var(--line); text-decoration: none; background: var(--panel); }
-.card:hover { border-color: var(--accent); }
-.card h2, .entry h2 { font-size: clamp(1.3rem, 2.5vw, 1.65rem); }
-.card p, .entry p { margin: 0; color: var(--muted); }
-.arrow { color: var(--accent); }
+.explore, .chapter-link { display: inline-flex; align-items: center; gap: .6rem; width: fit-content; font-size: .9rem; font-weight: 650; text-underline-offset: .3em; }
+.explore { margin-top: 1.65rem; }
+.explore:hover, .chapter-link:hover { color: var(--accent); }
+.home-sections { padding-bottom: 3rem; }
+.chapter { --chapter-accent: var(--accent); position: relative; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.chapter:nth-child(even) { background: var(--panel); }
+.chapter-rule { position: absolute; top: -1px; inset-inline: 0; height: 2px; background: var(--chapter-accent); transform-origin: left center; }
+.chapter-inner { display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); align-items: start; gap: clamp(1.5rem, 5vw, 4.5rem); padding: clamp(2.5rem, 6vw, 5.6rem) clamp(1rem, 4vw, 3.5rem); }
+.chapter-heading h2 { max-width: 12em; font-size: clamp(2.2rem, 5.1vw, 4.35rem); overflow-wrap: anywhere; letter-spacing: -.035em; }
+.chapter-heading p { margin: 1rem 0 1.35rem; max-width: 26rem; color: var(--muted); }
+.chapter-entries { border-top: 1px solid var(--line); }
+.chapter-entry { padding: 1rem 0 1.2rem; border-bottom: 1px solid var(--line); }
+.chapter-entry h3 { margin: 0 0 .35rem; font-size: 1.04rem; }
+.chapter-entry p, .entry p { margin: 0; color: var(--muted); }
+.entry h2 { font-size: clamp(1.3rem, 2.5vw, 1.65rem); }
 .page-heading { padding-block: clamp(2.6rem, 7vw, 5.5rem) 2.6rem; }
 .subpage h1 { font-size: clamp(2.7rem, 6.9vw, 5.3rem); }
 .back { display: inline-flex; align-items: center; gap: .45rem; margin-bottom: 1.35rem; color: var(--muted); font-size: .9rem; }
@@ -84,10 +93,25 @@ h1 { font-size: clamp(3rem, 7.5vw, 6.4rem); letter-spacing: -.035em; overflow-wr
 }
 @media (max-width: 600px) {
   .frame { width: calc(100% - 36px); }
-  .hero, .directory, .entry { grid-template-columns: 1fr; }
+  .hero, .chapter-inner, .entry { grid-template-columns: 1fr; }
   .hero { padding-block: 2.7rem 1.5rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+  @supports (animation-timeline: view()) and (view-timeline-name: --chapter) {
+    .chapter { view-timeline-name: --chapter; }
+    .chapter-rule { animation: chapter-line linear both; animation-timeline: --chapter; animation-range: entry 0% entry 62%; }
+    .chapter-heading { animation: chapter-reveal linear both; animation-timeline: --chapter; animation-range: entry 6% entry 66%; }
+    .chapter-entries { animation: chapter-reveal linear both; animation-timeline: --chapter; animation-range: entry 20% entry 86%; }
+  }
+  .chapter.entering .chapter-rule { animation: 360ms ease-out both chapter-line; }
+  .chapter.entering .chapter-heading { animation: 420ms ease-out both chapter-reveal; }
+  .chapter.entering .chapter-entries { animation: 440ms .08s ease-out both chapter-reveal; }
+  @keyframes chapter-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes chapter-reveal {
+    from { opacity: .45; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
   @view-transition { navigation: auto; }
   .content { view-transition-name: page-content; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
