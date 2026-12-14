@@ -69,18 +69,36 @@ if (!supportsNativeTransition) {
 }
 
 const chapters = document.querySelectorAll('.chapter');
-const supportsScrollTimeline = CSS.supports('animation-timeline: view()') &&
-  CSS.supports('view-timeline-name: --chapter');
+const previewButton = document.querySelector('.preview-transition');
 
-if (chapters.length && !supportsScrollTimeline && 'IntersectionObserver' in window) {
-  const chapterObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      if (!reducedMotion.matches) entry.target.classList.add('entering');
-      chapterObserver.unobserve(entry.target);
+if (chapters.length && 'IntersectionObserver' in window) {
+  window.addEventListener('scroll', () => {
+    const triggerInset = Math.round(innerHeight * .26);
+    const chapterObserver = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        entry.target.classList.toggle('entering', entry.isIntersecting && !reducedMotion.matches);
+      }
+    }, { rootMargin: `0px 0px -${triggerInset}px 0px` });
+    chapters.forEach(chapter => chapterObserver.observe(chapter));
+  }, { once: true, passive: true });
+}
+
+if (previewButton) {
+  const firstChapter = chapters[0];
+  previewButton.hidden = false;
+  previewButton.addEventListener('click', () => {
+    firstChapter.classList.remove('entering', 'previewing');
+    firstChapter.scrollIntoView({ behavior: 'instant' });
+    firstChapter.focus({ preventScroll: true });
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      firstChapter.classList.add('previewing');
+    }));
+  });
+  firstChapter.addEventListener('animationend', event => {
+    if (event.target.classList.contains('chapter-entries') && event.animationName === 'chapter-reveal') {
+      firstChapter.classList.remove('previewing');
     }
-  }, { rootMargin: '0px 0px -12% 0px' });
-  chapters.forEach(chapter => chapterObserver.observe(chapter));
+  });
 }
 
 systemTheme.addEventListener('change', syncTheme);

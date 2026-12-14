@@ -55,7 +55,7 @@ nav a[aria-current], nav a:hover, .back:hover, .page-next a:hover, .footer a:hov
 .controls button:hover, .controls button[aria-pressed="true"] { background: var(--panel); }
 .theme span[aria-hidden] { font-size: 1.15rem; }
 .content { flex: 1; }
-.hero { display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: clamp(2rem, 7vw, 6rem); padding-block: clamp(3rem, 8vw, 6.25rem) 3rem; }
+.hero { display: grid; grid-template-columns: 1fr .9fr; align-items: center; gap: clamp(2rem, 7vw, 6rem); min-height: min(74vh, 40rem); padding-block: clamp(3rem, 8vw, 6.25rem) 3rem; }
 .eyebrow { margin: 0 0 .8rem; color: var(--accent); font-size: .82rem; font-weight: 720; letter-spacing: .12em; }
 h1, h2 { margin: 0; line-height: 1.12; font-family: var(--serif); }
 h1 { font-size: clamp(3rem, 7.5vw, 6.4rem); letter-spacing: -.035em; overflow-wrap: anywhere; }
@@ -65,12 +65,15 @@ h1 { font-size: clamp(3rem, 7.5vw, 6.4rem); letter-spacing: -.035em; overflow-wr
 .art i:nth-child(2) { inset: 18% 0 1% 28%; rotate: 29deg; background: repeating-radial-gradient(ellipse, transparent 0 11px, #e2a27da0 12px, transparent 13px 17px); }
 .art b { position: absolute; top: 39%; left: 36%; width: 8px; height: 8px; border-radius: 50%; background: #f5bb98; box-shadow: 0 0 0 5px #efb48c40; }
 .explore, .chapter-link { display: inline-flex; align-items: center; gap: .6rem; width: fit-content; font-size: .9rem; font-weight: 650; text-underline-offset: .3em; }
-.explore { margin-top: 1.65rem; }
+.hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; margin-top: 1.65rem; }
+.preview-transition { padding: .35rem .65rem; border: 1px solid var(--line); border-radius: .25rem; background: var(--paper); color: var(--ink); font: inherit; font-size: .82rem; cursor: pointer; }
+.preview-transition:hover { background: var(--panel); }
 .explore:hover, .chapter-link:hover { color: var(--accent); }
 .home-sections { padding-bottom: 3rem; }
-.chapter { --chapter-accent: var(--accent); position: relative; border-top: 1px solid var(--line); scroll-margin-top: 1rem; }
+.chapter { position: relative; border-top: 1px solid var(--line); scroll-margin-top: 1rem; isolation: isolate; }
 .chapter:nth-child(even) { background: var(--panel); }
-.chapter-rule { position: absolute; top: -1px; inset-inline: 0; height: 2px; background: var(--chapter-accent); transform-origin: left center; }
+.chapter::before { content: ""; position: absolute; inset: 0; background: var(--accent); opacity: 0; z-index: -1; pointer-events: none; transform-origin: left center; }
+.chapter-rule { position: absolute; top: -1px; inset-inline: 0; height: 2px; background: var(--accent); transform-origin: left center; }
 .chapter-inner { display: grid; grid-template-columns: minmax(0, .93fr) minmax(0, 1fr); align-items: start; gap: clamp(1.5rem, 5vw, 4.5rem); padding: clamp(2.5rem, 6vw, 5.6rem) clamp(1rem, 4vw, 3.5rem); }
 .chapter-heading h2 { max-width: 12em; font-size: clamp(2.2rem, 5.1vw, 4.35rem); overflow-wrap: anywhere; letter-spacing: -.035em; }
 .chapter-heading p { margin: 1rem 0 1.35rem; max-width: 26rem; color: var(--muted); }
@@ -94,24 +97,28 @@ h1 { font-size: clamp(3rem, 7.5vw, 6.4rem); letter-spacing: -.035em; overflow-wr
 @media (max-width: 600px) {
   .frame { width: calc(100% - 36px); }
   .hero, .chapter-inner, .entry { grid-template-columns: 1fr; }
-  .hero { padding-block: 2.7rem 1.5rem; }
+  .hero { min-height: 0; padding-block: 2.7rem 2rem; }
+}
+.chapter.previewing::before { animation: 740ms ease-out both chapter-wash; }
+.chapter.previewing .chapter-rule { animation: 730ms ease-out both chapter-line; }
+.chapter.previewing .chapter-heading { animation: 690ms 55ms cubic-bezier(.18,.68,.25,1) both chapter-reveal; }
+.chapter.previewing .chapter-entries { animation: 740ms 150ms cubic-bezier(.18,.68,.25,1) both chapter-reveal; }
+@keyframes chapter-wash {
+  from { transform: scaleX(0); opacity: .15; }
+  55% { opacity: .12; }
+  to { transform: scaleX(1); opacity: 0; }
+}
+@keyframes chapter-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes chapter-reveal {
+  from { opacity: 0; transform: translateY(46px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  @supports (animation-timeline: view()) and (view-timeline-name: --chapter) {
-    .chapter { view-timeline-name: --chapter; }
-    .chapter-rule { animation: chapter-line linear both; animation-timeline: --chapter; animation-range: entry 0% entry 62%; }
-    .chapter-heading { animation: chapter-reveal linear both; animation-timeline: --chapter; animation-range: entry 6% entry 66%; }
-    .chapter-entries { animation: chapter-reveal linear both; animation-timeline: --chapter; animation-range: entry 20% entry 86%; }
-  }
-  .chapter.entering .chapter-rule { animation: 360ms ease-out both chapter-line; }
-  .chapter.entering .chapter-heading { animation: 420ms ease-out both chapter-reveal; }
-  .chapter.entering .chapter-entries { animation: 440ms .08s ease-out both chapter-reveal; }
-  @keyframes chapter-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-  @keyframes chapter-reveal {
-    from { opacity: .45; transform: translateY(28px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+  .chapter.entering::before { animation: 740ms ease-out both chapter-wash; }
+  .chapter.entering .chapter-rule { animation: 730ms ease-out both chapter-line; }
+  .chapter.entering .chapter-heading { animation: 690ms 55ms cubic-bezier(.18,.68,.25,1) both chapter-reveal; }
+  .chapter.entering .chapter-entries { animation: 740ms 150ms cubic-bezier(.18,.68,.25,1) both chapter-reveal; }
   @view-transition { navigation: auto; }
   .content { view-transition-name: page-content; }
   ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
