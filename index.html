@@ -3,274 +3,59 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="学术个人主页，包含个人简介、研究方向、发表成果与联系方式。">
-  <title>学术个人主页</title>
-  <script>
-    try {
-      const savedTheme = localStorage.getItem('academic-homepage-theme');
-      if (savedTheme === 'light' || savedTheme === 'dark') document.documentElement.dataset.theme = savedTheme;
-    } catch {}
-  </script>
-  <style>
-    :root {
-      color-scheme: light;
-      --paper: #f7f5ef;
-      --ink: #192922;
-      --muted: #48574e;
-      --forest: #194536;
-      --forest-hover: #102f24;
-      --line: #cdd2c6;
-      --accent: #a1482a;
-      --topic: #efefe6;
-      --topic-border: #6c8b78;
-      --sans: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
-      --serif: "Songti SC", "Noto Serif CJK SC", SimSun, Georgia, serif;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme]) {
-        color-scheme: dark;
-        --paper: #14211d;
-        --ink: #edf2e8;
-        --muted: #bccabd;
-        --forest: #285743;
-        --forest-hover: #30664f;
-        --line: #415248;
-        --accent: #f0a783;
-        --topic: #1d3028;
-        --topic-border: #81a890;
-      }
-    }
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --paper: #14211d;
-      --ink: #edf2e8;
-      --muted: #bccabd;
-      --forest: #285743;
-      --forest-hover: #30664f;
-      --line: #415248;
-      --accent: #f0a783;
-      --topic: #1d3028;
-      --topic-border: #81a890;
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.75 var(--sans); }
-    a { color: inherit; }
-    :is(a, button):focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
-    .wrap { width: min(1112px, calc(100% - 88px)); margin-inline: auto; }
-    .skip-link { position: absolute; top: .75rem; left: .75rem; z-index: 2; padding: .45rem .85rem; background: var(--paper); }
-    .skip-link:not(:focus) { clip-path: inset(50%); }
-    .site-header { position: sticky; top: 0; z-index: 1; background: var(--paper); }
-    .masthead { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 1.35rem; padding-block: .85rem; border-bottom: 1px solid var(--line); }
-    .brand { display: inline-flex; align-items: center; gap: .75rem; text-decoration: none; font-weight: 700; }
-    .brand::before { content: ""; width: .66rem; height: .66rem; border: 2px solid var(--accent); transform: rotate(45deg); }
-    .nav { display: flex; flex-wrap: wrap; column-gap: clamp(.85rem, 3vw, 2.25rem); }
-    .nav a { padding-block: .25rem; color: var(--muted); font-size: .88rem; text-decoration: none; }
-    .nav a:hover, .nav a[aria-current], .foot a:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .32em; }
-    .theme-toggle { border: 1px solid var(--line); border-radius: .2rem; padding: .3rem .65rem; background: var(--paper); color: var(--ink); font: inherit; font-size: .82rem; cursor: pointer; }
-    .theme-toggle[aria-pressed="true"] { background: var(--topic); }
-    .hero { display: grid; grid-template-columns: 1.13fr 1fr; gap: clamp(2rem, 6vw, 6rem); align-items: center; padding-block: clamp(3.5rem, 8vw, 7rem); }
-    .affiliation { margin: 0; color: var(--accent); font-size: .83rem; font-weight: 700; letter-spacing: .13em; }
-    h1, h2, h3 { line-height: 1.2; margin: 0; }
-    h1 { margin-top: .28em; font: 700 clamp(3.3rem, 7.3vw, 6.5rem)/1.1 var(--serif); letter-spacing: -.035em; }
-    .hero p:not(.affiliation) { margin: 1.35rem 0; max-width: 34em; color: var(--muted); }
-    .jump { display: inline-flex; align-items: center; gap: .8rem; padding: .65rem 1rem; background: var(--forest); color: #fff; text-decoration: none; font-size: .9rem; }
-    .jump:hover { background: var(--forest-hover); }
-    .figure {
-      position: relative;
-      overflow: hidden;
-      min-height: 260px;
-      aspect-ratio: 1.23;
-      background-color: #173b30;
-      background-image: linear-gradient(#d3e3bd18 1px, transparent 1px), linear-gradient(90deg, #d3e3bd18 1px, transparent 1px);
-      background-size: 27px 27px;
-      isolation: isolate;
-    }
-    .figure::before, .figure::after {
-      content: "";
-      position: absolute;
-      inset: 10% 11%;
-      border-radius: 50%;
-      transform: rotate(-24deg);
-      background: repeating-radial-gradient(ellipse, transparent 0 11px, #b3c9a6aa 12px, transparent 13px 18px);
-    }
-    .figure::after { inset: 24% -5% 1% 30%; background: repeating-radial-gradient(ellipse, transparent 0 11px, #e2a27da0 12px, transparent 13px 18px); transform: rotate(34deg); }
-    .figure span { position: absolute; z-index: 1; left: 37%; top: 38%; width: 9px; height: 9px; border-radius: 50%; background: #efb48c; box-shadow: 0 0 0 5px #efb48c40; }
-    @media (prefers-reduced-motion: no-preference) {
-      .figure { animation: figure-entry .75s ease-out both; }
-      .figure::before, .figure::after { transition: rotate .6s ease; }
-      .figure:hover::before { rotate: 7deg; }
-      .figure:hover::after { rotate: -7deg; }
-      @keyframes figure-entry {
-        from { opacity: 0; transform: translateY(.65rem); }
-        to { opacity: 1; transform: translateY(0); }
-      }
-    }
-    #main, .section { scroll-margin-top: var(--section-offset, 7rem); }
-    .section { display: grid; grid-template-columns: minmax(10rem, .65fr) minmax(0, 1.6fr); gap: 1.5rem 3rem; padding-block: clamp(2rem, 4.3vw, 3.7rem); border-top: 1px solid var(--line); }
-    h2 { font: 700 clamp(1.7rem, 4vw, 2.55rem)/1.22 var(--serif); }
-    h3 { margin: 0 0 .55rem; font-size: 1.05rem; }
-    .section p { margin: 0; color: var(--muted); }
-    .research { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-    .topic { padding: 1.25rem; border: 1px solid var(--line); background: var(--topic); border-top: 2px solid var(--topic-border); }
-    .topic p { font-size: .9rem; }
-    .publication { border-left: 3px solid #b76a4b; padding: .15rem 0 .15rem 1.2rem; }
-    .contact { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: .5rem 1.1rem; }
-    .contact dt { font-weight: 700; }
-    .contact dd { margin: 0; color: var(--muted); }
-    .foot { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--line); padding-block: 1.35rem; color: var(--muted); font-size: .84rem; }
-    @media (max-width: 760px) {
-      .wrap { width: calc(100% - 40px); }
-      .hero { grid-template-columns: 1fr; gap: 2rem; }
-      .figure { min-height: 0; aspect-ratio: 1.65; }
-      .section { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 570px) {
-      .masthead { grid-template-columns: 1fr auto; gap: .4rem 1rem; }
-      .nav { grid-column: 1 / -1; grid-row: 2; }
-      .theme-toggle { grid-column: 2; grid-row: 1; }
-    }
-    @media (max-width: 420px) {
-      .research { grid-template-columns: 1fr; }
-    }
-    @media print {
-      .site-header, .skip-link, .figure, .jump, .foot a { display: none; }
-      .hero, .section { display: block; padding-block: 1.35rem; }
-      .section h2 { margin-bottom: .7rem; }
-    }
-  </style>
+  <title>个人主页</title>
+  <script src="./preferences.js?v=3"></script>
+  <link rel="stylesheet" href="./site.css?v=3">
+  <script src="./site.js?v=3" defer></script>
 </head>
-<body id="top">
-  <a class="skip-link" href="#main">跳到正文</a>
-  <header class="site-header">
-    <div class="wrap masthead">
-      <a class="brand" href="#top">学术个人主页</a>
-      <nav class="nav" aria-label="页面导航">
-        <a href="#about">简介</a>
-        <a href="#research">研究</a>
-        <a href="#publications">成果</a>
-        <a href="#contact">联系</a>
+<body data-title-zh="个人主页" data-title-en="Personal Homepage">
+  <a class="skip" href="#main"><span data-copy="zh" lang="zh-CN">跳到正文</span><span data-copy="en" lang="en">Skip to content</span></a>
+  <header class="header">
+    <div class="frame bar">
+      <a class="brand" href="./index.html" data-page aria-current="page"><span data-copy="zh" lang="zh-CN">个人主页</span><span data-copy="en" lang="en">Personal Home</span></a>
+      <nav aria-label="主导航 / Main navigation">
+        <a href="./education.html" data-page><span data-copy="zh" lang="zh-CN">教育经历</span><span data-copy="en" lang="en">Educational Experience</span></a>
+        <a href="./research.html" data-page><span data-copy="zh" lang="zh-CN">研究兴趣</span><span data-copy="en" lang="en">Research Interests</span></a>
+        <a href="./knowledge.html" data-page><span data-copy="zh" lang="zh-CN">知识仓库</span><span data-copy="en" lang="en">Knowledge Base</span></a>
+        <a href="./projects.html" data-page><span data-copy="zh" lang="zh-CN">项目展示</span><span data-copy="en" lang="en">Projects</span></a>
       </nav>
-      <button class="theme-toggle" type="button" aria-pressed="false" hidden>深色模式</button>
+      <div class="controls" hidden>
+        <button class="language" type="button"><span data-copy="zh" lang="zh-CN">EN</span><span data-copy="en" lang="en">中文</span></button>
+        <button class="theme" type="button" aria-pressed="false"><span aria-hidden="true">◐</span><span class="sr"><span data-copy="zh" lang="zh-CN">深色模式</span><span data-copy="en" lang="en">Dark mode</span></span></button>
+      </div>
     </div>
   </header>
-
-  <main class="wrap" id="main">
-    <section class="hero" aria-labelledby="name">
+  <main class="frame content home" id="main" tabindex="-1">
+    <div class="hero">
       <div>
-        <p class="affiliation">院校或研究机构［待补充］</p>
-        <h1 id="name">你的姓名</h1>
-        <p>个人资料待补充。这里将展示研究方向、发表成果及公开的学术联系方式。</p>
-        <a class="jump" href="#research">查看研究方向 <span aria-hidden="true">↓</span></a>
+        <p class="eyebrow"><span data-copy="zh" lang="zh-CN">个人主页</span><span data-copy="en" lang="en">Personal Homepage</span></p>
+        <h1><span data-copy="zh" lang="zh-CN">你的姓名</span><span data-copy="en" lang="en">Your Name</span></h1>
+        <p class="intro"><span data-copy="zh" lang="zh-CN">这里记录我的学习经历、研究兴趣、知识笔记和项目。</span><span data-copy="en" lang="en">A place for my education, research interests, notes, and projects.</span></p>
       </div>
-      <div class="figure" aria-hidden="true"><span></span></div>
-    </section>
-
-    <section class="section" id="about" aria-labelledby="about-title">
-      <h2 id="about-title">个人简介</h2>
-      <p>当前职位、所在院系、教育经历及研究背景待补充。</p>
-    </section>
-
-    <section class="section" id="research" aria-labelledby="research-title">
-      <h2 id="research-title">研究方向</h2>
-      <div class="research">
-        <article class="topic">
-          <h3>主要研究方向［待补充］</h3>
-          <p>介绍关注的研究问题、所用方法和应用场景。</p>
-        </article>
-        <article class="topic">
-          <h3>进行中的项目［待补充］</h3>
-          <p>介绍项目目标、当前进展及合作机会。</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="section" id="publications" aria-labelledby="publications-title">
-      <h2 id="publications-title">发表成果</h2>
-      <div class="publication">
-        <h3>代表性论文［待补充］</h3>
-        <p>此处预留论文题目、作者、发表期刊或会议、年份及 DOI 链接。</p>
-      </div>
-    </section>
-
-    <section class="section" id="contact" aria-labelledby="contact-title">
-      <h2 id="contact-title">联系方式</h2>
-      <dl class="contact">
-        <dt>学术邮箱</dt><dd>待补充</dd>
-        <dt>学术档案</dt><dd>ORCID 或 Google Scholar 链接待补充</dd>
-      </dl>
-    </section>
+      <div class="art" aria-hidden="true"><i></i><i></i><b></b></div>
+    </div>
+    <div class="directory" aria-label="板块 / Sections">
+      <a class="card" href="./education.html" data-page>
+        <h2><span data-copy="zh" lang="zh-CN">教育经历</span><span data-copy="en" lang="en">Educational Experience</span></h2><span class="arrow" aria-hidden="true">↗</span>
+        <p><span data-copy="zh" lang="zh-CN">记录学习经历、学位与感兴趣的课程。</span><span data-copy="en" lang="en">Education, degrees, and coursework.</span></p>
+      </a>
+      <a class="card" href="./research.html" data-page>
+        <h2><span data-copy="zh" lang="zh-CN">研究兴趣</span><span data-copy="en" lang="en">Research Interests</span></h2><span class="arrow" aria-hidden="true">↗</span>
+        <p><span data-copy="zh" lang="zh-CN">整理想深入探索的问题、方法和阅读。</span><span data-copy="en" lang="en">Questions, methods, and reading I want to explore.</span></p>
+      </a>
+      <a class="card" href="./knowledge.html" data-page>
+        <h2><span data-copy="zh" lang="zh-CN">知识仓库</span><span data-copy="en" lang="en">Knowledge Base</span></h2><span class="arrow" aria-hidden="true">↗</span>
+        <p><span data-copy="zh" lang="zh-CN">存放学习笔记、读书记录和可复用的参考资料。</span><span data-copy="en" lang="en">Study notes, reading logs, and reference material.</span></p>
+      </a>
+      <a class="card" href="./projects.html" data-page>
+        <h2><span data-copy="zh" lang="zh-CN">项目展示</span><span data-copy="en" lang="en">Projects</span></h2><span class="arrow" aria-hidden="true">↗</span>
+        <p><span data-copy="zh" lang="zh-CN">展示做过的项目，记录我的工作、过程和成果。</span><span data-copy="en" lang="en">Selected projects, my contributions, and what came out of them.</span></p>
+      </a>
+    </div>
   </main>
-
-  <footer class="wrap foot">
-    <span>学术个人主页</span>
-    <a href="#top">返回顶部 ↑</a>
+  <footer class="frame footer">
+    <span><span data-copy="zh" lang="zh-CN">个人主页</span><span data-copy="en" lang="en">Personal Homepage</span></span>
+    <a href="#main"><span data-copy="zh" lang="zh-CN">返回顶部</span><span data-copy="en" lang="en">Back to top</span> ↑</a>
   </footer>
-  <script>
-    const root = document.documentElement;
-    const themeButton = document.querySelector('.theme-toggle');
-    const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-
-    function syncThemeButton() {
-      const isDark = root.dataset.theme ? root.dataset.theme === 'dark' : systemTheme.matches;
-      themeButton.setAttribute('aria-pressed', String(isDark));
-    }
-
-    themeButton.addEventListener('click', () => {
-      const theme = themeButton.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
-      root.dataset.theme = theme;
-      try {
-        localStorage.setItem('academic-homepage-theme', theme);
-      } catch {}
-      syncThemeButton();
-    });
-    systemTheme.addEventListener('change', syncThemeButton);
-    syncThemeButton();
-    themeButton.hidden = false;
-
-    const header = document.querySelector('.site-header');
-    const navLinks = Array.from(document.querySelectorAll('.nav a'));
-    const sections = navLinks.map(link => document.getElementById(link.hash.slice(1)));
-    let previousScroll = window.scrollY;
-    let activeAnchor = location.hash.slice(1);
-    let queued = false;
-
-    function highlightSection() {
-      let activeSection = sections.find(section => section.id === activeAnchor);
-      if (!activeSection) {
-        const contentLine = header.getBoundingClientRect().bottom + 32;
-        activeSection = sections.findLast(section => section.getBoundingClientRect().top <= contentLine);
-        if (window.scrollY > 0 && window.scrollY + innerHeight >= root.scrollHeight - 2) {
-          activeSection = sections.at(-1);
-        }
-      }
-      for (const link of navLinks) {
-        if (link.hash.slice(1) === activeSection?.id) link.setAttribute('aria-current', 'location');
-        else link.removeAttribute('aria-current');
-      }
-    }
-
-    function updateHeaderOffset() {
-      root.style.setProperty('--section-offset', `${header.offsetHeight + 15}px`);
-      highlightSection();
-    }
-
-    window.addEventListener('scroll', () => {
-      if (queued) return;
-      queued = true;
-      requestAnimationFrame(() => {
-        if (previousScroll !== window.scrollY) activeAnchor = '';
-        previousScroll = window.scrollY;
-        highlightSection();
-        queued = false;
-      });
-    }, { passive: true });
-    window.addEventListener('hashchange', () => {
-      activeAnchor = location.hash.slice(1);
-      previousScroll = window.scrollY;
-      highlightSection();
-    });
-    new ResizeObserver(updateHeaderOffset).observe(header);
-    updateHeaderOffset();
-  </script>
 </body>
 </html>
