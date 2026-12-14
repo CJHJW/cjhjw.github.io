@@ -1,23 +1,23 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" class="slideshow">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>个人主页</title>
   <script src="./preferences.js?v=3"></script>
-  <link rel="stylesheet" href="./site.css?v=5">
-  <script src="./site.js?v=5" defer></script>
+  <link rel="stylesheet" href="./site.css?v=6">
+  <script src="./site.js?v=6" defer></script>
 </head>
 <body data-title-zh="个人主页" data-title-en="Personal Homepage">
   <a class="skip" href="#main"><span data-copy="zh" lang="zh-CN">跳到正文</span><span data-copy="en" lang="en">Skip to content</span></a>
   <header class="header">
     <div class="frame bar">
-      <a class="brand" href="./index.html" data-page aria-current="page"><span data-copy="zh" lang="zh-CN">个人主页</span><span data-copy="en" lang="en">Personal Home</span></a>
+      <a class="brand" href="#home" data-slide aria-current="location"><span data-copy="zh" lang="zh-CN">个人主页</span><span data-copy="en" lang="en">Personal Home</span></a>
       <nav aria-label="主导航 / Main navigation">
-        <a href="./education.html" data-page><span data-copy="zh" lang="zh-CN">教育经历</span><span data-copy="en" lang="en">Educational Experience</span></a>
-        <a href="./research.html" data-page><span data-copy="zh" lang="zh-CN">研究兴趣</span><span data-copy="en" lang="en">Research Interests</span></a>
-        <a href="./knowledge.html" data-page><span data-copy="zh" lang="zh-CN">知识仓库</span><span data-copy="en" lang="en">Knowledge Base</span></a>
-        <a href="./projects.html" data-page><span data-copy="zh" lang="zh-CN">项目展示</span><span data-copy="en" lang="en">Projects</span></a>
+        <a href="#education" data-slide><span data-copy="zh" lang="zh-CN">教育经历</span><span data-copy="en" lang="en">Educational Experience</span></a>
+        <a href="#research" data-slide><span data-copy="zh" lang="zh-CN">研究兴趣</span><span data-copy="en" lang="en">Research Interests</span></a>
+        <a href="#knowledge" data-slide><span data-copy="zh" lang="zh-CN">知识仓库</span><span data-copy="en" lang="en">Knowledge Base</span></a>
+        <a href="#projects" data-slide><span data-copy="zh" lang="zh-CN">项目展示</span><span data-copy="en" lang="en">Projects</span></a>
       </nav>
       <div class="controls" hidden>
         <button class="language" type="button"><span data-copy="zh" lang="zh-CN">EN</span><span data-copy="en" lang="en">中文</span></button>
@@ -26,10 +26,10 @@
     </div>
   </header>
   <main class="frame content home" id="main" tabindex="-1">
-    <div class="hero">
+    <section class="hero slide" id="home" aria-labelledby="home-title">
       <div>
         <p class="eyebrow"><span data-copy="zh" lang="zh-CN">个人主页</span><span data-copy="en" lang="en">Personal Homepage</span></p>
-        <h1><span data-copy="zh" lang="zh-CN">你的姓名</span><span data-copy="en" lang="en">Your Name</span></h1>
+        <h1 id="home-title"><span data-copy="zh" lang="zh-CN">你的姓名</span><span data-copy="en" lang="en">Your Name</span></h1>
         <p class="intro"><span data-copy="zh" lang="zh-CN">这里记录我的学习经历、研究兴趣、知识笔记和项目。</span><span data-copy="en" lang="en">A place for my education, research interests, notes, and projects.</span></p>
         <div class="hero-actions">
           <a class="explore" href="#education"><span data-copy="zh" lang="zh-CN">浏览四个板块</span><span data-copy="en" lang="en">Explore the four sections</span> <span aria-hidden="true">↓</span></a>
@@ -37,9 +37,9 @@
         </div>
       </div>
       <div class="art" aria-hidden="true"><i></i><i></i><b></b></div>
-    </div>
+    </section>
     <div class="home-sections">
-      <section class="chapter" id="education" aria-labelledby="education-title" tabindex="-1">
+      <section class="chapter slide" id="education" aria-labelledby="education-title" tabindex="-1">
         <div class="chapter-rule" aria-hidden="true"></div>
         <div class="chapter-inner">
           <div class="chapter-heading">
@@ -53,7 +53,7 @@
           </div>
         </div>
       </section>
-      <section class="chapter" id="research" aria-labelledby="research-title" tabindex="-1">
+      <section class="chapter slide" id="research" aria-labelledby="research-title" tabindex="-1">
         <div class="chapter-rule" aria-hidden="true"></div>
         <div class="chapter-inner">
           <div class="chapter-heading">
@@ -67,7 +67,7 @@
           </div>
         </div>
       </section>
-      <section class="chapter" id="knowledge" aria-labelledby="knowledge-title" tabindex="-1">
+      <section class="chapter slide" id="knowledge" aria-labelledby="knowledge-title" tabindex="-1">
         <div class="chapter-rule" aria-hidden="true"></div>
         <div class="chapter-inner">
           <div class="chapter-heading">
@@ -81,7 +81,7 @@
           </div>
         </div>
       </section>
-      <section class="chapter" id="projects" aria-labelledby="projects-title" tabindex="-1">
+      <section class="chapter slide" id="projects" aria-labelledby="projects-title" tabindex="-1">
         <div class="chapter-rule" aria-hidden="true"></div>
         <div class="chapter-inner">
           <div class="chapter-heading">
@@ -97,9 +97,6 @@
       </section>
     </div>
   </main>
-  <footer class="frame footer">
-    <span><span data-copy="zh" lang="zh-CN">个人主页</span><span data-copy="en" lang="en">Personal Homepage</span></span>
-    <a href="#main"><span data-copy="zh" lang="zh-CN">返回顶部</span><span data-copy="en" lang="en">Back to top</span> ↑</a>
-  </footer>
+  
 </body>
 </html>

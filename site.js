@@ -70,6 +70,88 @@ if (!supportsNativeTransition) {
 
 const chapters = document.querySelectorAll('.chapter');
 const previewButton = document.querySelector('.preview-transition');
+const slideshow = root.classList.contains('slideshow');
+
+if (slideshow) {
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const menu = Array.from(document.querySelectorAll('[data-slide]'));
+  const header = document.querySelector('.header');
+  let headerHeight = 0;
+  let wheelLockedUntil = 0;
+  let updateQueued = false;
+
+  function currentSlideIndex() {
+    const center = (innerHeight + headerHeight) / 2;
+    return slides.findIndex(slide => {
+      const bounds = slide.getBoundingClientRect();
+      return bounds.top <= center && bounds.bottom > center;
+    });
+  }
+
+  function updateMenu() {
+    const slide = slides[currentSlideIndex()];
+    for (const item of menu) {
+      if (item.hash === `#${slide?.id}`) item.setAttribute('aria-current', 'location');
+      else item.removeAttribute('aria-current');
+    }
+  }
+
+  function updateHeaderHeight() {
+    headerHeight = header.offsetHeight;
+    root.style.setProperty('--header-height', `${headerHeight}px`);
+    updateMenu();
+  }
+
+  function step(direction, event) {
+    const index = currentSlideIndex();
+    const destination = slides[index + direction];
+    if (!destination || index < 0) return;
+    const bounds = slides[index].getBoundingClientRect();
+    const alreadyAtEdge = direction > 0 ? bounds.bottom <= innerHeight + 2 : bounds.top >= headerHeight - 2;
+    if (!alreadyAtEdge) return;
+    event.preventDefault();
+    window.scrollTo({
+      top: scrollY + destination.getBoundingClientRect().top - headerHeight,
+      behavior: reducedMotion.matches ? 'instant' : 'smooth',
+    });
+    return true;
+  }
+
+  window.addEventListener('wheel', event => {
+    if (event.ctrlKey || !event.cancelable || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+    const now = performance.now();
+    if (now < wheelLockedUntil) {
+      event.preventDefault();
+      wheelLockedUntil = Math.max(wheelLockedUntil, now + 190);
+      return;
+    }
+    if (step(Math.sign(event.deltaY), event)) wheelLockedUntil = now + 480;
+  }, { passive: false });
+
+  window.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey ||
+        event.target.closest('input, textarea, select, [contenteditable]')) return;
+    const direction = { ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1 }[event.key];
+    if (!direction) return;
+    if (event.repeat) {
+      event.preventDefault();
+      return;
+    }
+    step(direction, event);
+  });
+
+  window.addEventListener('scroll', () => {
+    if (updateQueued) return;
+    updateQueued = true;
+    requestAnimationFrame(() => {
+      updateMenu();
+      updateQueued = false;
+    });
+  }, { passive: true });
+  if ('ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(header);
+  window.addEventListener('resize', updateHeaderHeight);
+  updateHeaderHeight();
+}
 
 if (chapters.length && 'IntersectionObserver' in window) {
   window.addEventListener('scroll', () => {
